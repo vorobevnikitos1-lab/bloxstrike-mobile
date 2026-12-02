@@ -1,16 +1,16 @@
 # BloxStrike Mobile — Shitaro source port
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/vorobevnikitos1-lab/bloxstrike-mobile/main/menu.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/vorobevnikitos1-lab/bloxstrike-mobile/main/header.lua"))()
 ```
 
 The full user-provided shitaro.txt has been ported with original attribution, all 83 module factories, the module loader, and original GUI. Original feature groups include aim/silent aim, trigger, player/world visuals, movement, misc/combat, skins, settings and configurations. These are source-preserved features, not an assertion that every feature works in the current game/executor.
 
 ## Mobile changes
 
-- A persistent MENU touch button lives directly in PlayerGui at the right edge, independently of the original GUI host. Closing the original window does not hide this button.
-- It reuses the running Shitaro instance and preserves current settings; if no instance is running, it loads the pinned source. Source Unload removes the independent button too.
-- Local simulated launcher tests cover existing-instance reuse, reopening, rerun cleanup, unload, cold start, download failure and retry. The launcher compiles with official Luau. Actual phone visibility is awaiting user verification.
+- MENU now sits directly beside the original shitaro title, inside the original ScreenGui. The title strip remains visible when the main window is hidden and follows the window when it is moved.
+- It reuses the running source, removes the previous separate PlayerGui button, and restores the original title layout on cleanup. If the source is not running, it loads the pinned source first.
+- Local simulated tests cover placement in the original GUI, hide/reopen, retained position while hidden, drag tracking, rerun and cleanup. Actual phone visibility still requires verification.
 
 - SH MENU toggles the original menu; X in its header hides it.
 - STOP invokes the original lifecycle cleanup and removes the added controls.
