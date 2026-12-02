@@ -1,16 +1,18 @@
 # BloxStrike Mobile — Shitaro source port
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/vorobevnikitos1-lab/bloxstrike-mobile/main/header.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/vorobevnikitos1-lab/bloxstrike-mobile/main/watermark.lua"))()
 ```
 
 The full user-provided shitaro.txt has been ported with original attribution, all 83 module factories, the module loader, and original GUI. Original feature groups include aim/silent aim, trigger, player/world visuals, movement, misc/combat, skins, settings and configurations. These are source-preserved features, not an assertion that every feature works in the current game/executor.
 
 ## Mobile changes
 
-- MENU now sits directly beside the original shitaro title, inside the original ScreenGui. The title strip remains visible when the main window is hidden and follows the window when it is moved.
-- It reuses the running source, removes the previous separate PlayerGui button, and restores the original title layout on cleanup. If the source is not running, it loads the pinned source first.
-- Local simulated tests cover placement in the original GUI, hide/reopen, retained position while hidden, drag tracking, rerun and cleanup. Actual phone visibility still requires verification.
+- MENU is attached to the visible shitaro.lol watermark in the FPS/ping stats bar, matching the user's screenshot. It is not attached to the hidden main-window title.
+- The watermark layout reserves space after the title, so the button does not cover statistics. The clickable control is a direct child of the original ScreenGui above the watermark's drag hitbox.
+- Hiding the main menu does not hide this button. If the watermark itself is disabled, an already-positioned button retains its last position. Unload removes the button and its reserved space.
+- It reuses the running source and removes the previous header/PlayerGui helpers. If no source is running, it loads the pinned source first.
+- Local simulated tests cover exact watermark lookup, layout space, hitbox priority, open/close, movement, retention, rerun and cleanup. Actual phone visibility remains unverified.
 
 - SH MENU toggles the original menu; X in its header hides it.
 - STOP invokes the original lifecycle cleanup and removes the added controls.
