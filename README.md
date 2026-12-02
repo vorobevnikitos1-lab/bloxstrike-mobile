@@ -1,29 +1,34 @@
-# BloxStrike Mobile — Shitaro M5
+# BloxStrike Mobile — movement V6
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/vorobevnikitos1-lab/bloxstrike-mobile/main/shitaro-menu-v5.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/vorobevnikitos1-lab/bloxstrike-mobile/main/shitaro-movement-v6.lua"))()
 ```
 
-This is the complete user-supplied Shitaro source with original attribution, all 83 module factories and its original GUI. Original feature groups include aim/silent aim, trigger, player/world visuals, movement, misc/combat, skins, settings and configurations. These are preserved features; current BloxStrike/Delta compatibility is not fully verified.
+Full Shitaro source with original attribution and all 83 module factories. The M5 GUI, watermark and MENU [5] placement are preserved. Startup console marker: SHITARO MOVEMENT V6: starting.
 
-## MENU location and version
+## Movement controls
 
-M5 creates MENU [5] directly in the original watermark constructor, alongside shitaro.lol in the FPS/ping bar. The visible watermark title is shitaro.lol M5. This full source is loaded directly; placement does not depend on scanning the GUI hierarchy or finding another script's global library.
+Open misc → movement.
 
-The original watermark layout reserves room for the button. The clickable control is owned by the original ScreenGui and sits above the watermark's drag hitbox. It calls the original menu toggle, while the original GUI lifecycle owns its update and click connections. Closing the main window leaves the watermark control available while the watermark is shown.
+- bhop (toggle): enable once. Hold the normal jump button to repeat jumps on landing; release it to stop requesting more jumps. The feature remains enabled.
+- auto strafe (jump): enable once. A jump press starts air steering for that jump cycle; releasing the jump button does not stop steering mid-air. Landing clears the cycle, so simply falling from a ledge without a new jump press does not activate it.
+- strafe strength: 0–100%, default 100. Zero preserves joystick input.
+- These two feature bindings are Toggle-only, including imported profiles. Their context menu offers only Toggle. Other controls retain their original modes.
 
-Console startup marker: SHITARO MENU M5: starting. The visible M5 suffix distinguishes this published build from earlier code. The loader.lua, header.lua, watermark.lua and menu.lua entry points now forward to the pinned complete M5 source.
+Air steering keeps a stable side, responds to joystick/camera turns, normalizes wish input, and includes a small forward component based on planar speed. Ground movement and non-walking movement modes are preserved. Jump detection uses both the game's JumpInputDown and the original command's jump bit. No direct velocity/WalkSpeed overrides are added.
 
-X hides the original main window; STOP and settings Unload remove the source's interfaces. ESP, boxes and highlight default to enabled. Source asset downloads and optional Shitaro configuration-sharing remain preserved.
+## Processing optimizations
 
-## ESP and hidden players
+The movement handler returns immediately when all movement helpers are disabled. The new strafe math avoids temporary Vector3 allocations and no longer flips side on alternating server ticks. It adds no GUI scans, render callbacks, raycasts or extra simulation steps. Existing anti-aim and command-sample hooks remain in the original input path. These are computational changes, not a measured FPS improvement.
 
-The tracker uses game-specific character state, snapshots, spawn data, and visible/estimated states. It references workspace.Characters, ReplicatedStorage._PVS_CulledCharacters, Combatants, CharacterResolver and MovementV2. Estimated hidden-player positions can become stale, accumulate uncertainty or expire. Precise live coordinates for every player across the map are not guaranteed.
+## Validation
 
-## Dependencies and verification
+Official Luau compilation passed. Local tests execute the actual patched SampleInput wrapper against a simulated game API, covering disabled fast path, persistent feature state, touch-field/command jump input, landing/air edges, tap-to-landing steering, stable side, zero strength, ground/non-walking preservation and unload restoration. Published raw source returned HTTP 200 and matched the local compiled file exactly by SHA-256.
 
-Requires the target BloxStrike client and executor APIs compatible with the original Drawing/DrawingImmediate, module require and hooks. Exact Delta API support is unverified. Missing game modules or updates can break individual features. Startup errors identify the failing module; runtime errors are displayed and logged.
+In-game jump timing, speed gain and FPS in the user's BloxStrike/Delta setup have not been measured. Final movement speed remains dependent on the game's simulation.
 
-Official Luau compilation passed. Local simulated tests passed for direct constructor placement, versioned button creation, layout, hitbox priority, hide/reopen, movement and lifecycle ownership. Earlier source-module tests covered the registry/cache, game teams, live-to-culled tracking, prediction, snapshots, death and bot resolution. These are simulated API checks, not in-game rendering verification.
+## Other preserved features
 
-The published full M5 raw URL returned HTTP 200 and matched the local compiled source exactly by SHA-256. Full in-game button visibility still requires user verification. If M5 is missing from the visible watermark after running this URL, provide the Delta console output to determine whether this build executed.
+Original aim/silent aim, trigger, player/world visuals, misc/combat, skins, configuration and source asset downloads remain. Exact executor API and current game-module compatibility is not fully verified. Hidden-player tracking uses live and estimated positions; estimates can become stale, accumulate uncertainty or expire.
+
+The native MENU [5] button remains beside the shitaro.lol M5 watermark. X hides the main window; STOP/settings Unload invoke cleanup. The M5 label identifies the preserved GUI, while the console marker identifies movement V6. The four short loader entry points forward to a pinned V6 commit. Earlier full builds remain in the repository.
